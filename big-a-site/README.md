@@ -73,6 +73,21 @@ php dev/import.php .wp content         # контент
 
 На стенде письма не отправляются, а пишутся в `.wp/wp-content/debug.log`.
 
+## Превью для клиента на Cloudflare
+
+Статическая копия сайта опубликована на **https://big-a-preview.imakanovr.workers.dev** (Worker `big-a-preview` + KV `big-a-preview-site`).
+
+- Превью закрыто от поисковиков (`X-Robots-Tag: noindex`, `robots.txt`).
+- Заявки в превью не отправляются: форма показывает демо-подтверждение.
+
+Обновить превью после правок на локальном стенде:
+
+```bash
+CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… KV_NAMESPACE_ID=… bash deploy/cloudflare/deploy.sh
+```
+
+Когда сайт переедет на хостинг клиента, превью удаляется в панели Cloudflare (Workers & Pages → `big-a-preview`, затем Storage → KV → `big-a-preview-site`).
+
 ## Что уточнить у клиента перед запуском
 
 - **Фото в высоком разрешении.** Фото свежих объектов (H&M, Herbalife, Abra, Askona, Starbucks, Mon Amie) на старом сайте всего 480×350 px. Шаблоны под это адаптированы, но оригиналы сделают сайт заметно сильнее.
